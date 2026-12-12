@@ -35,6 +35,7 @@ import org.citra.citra_emu.features.settings.model.BooleanSetting
 import org.citra.citra_emu.features.settings.model.CitraSettings
 import org.citra.citra_emu.utils.ComboHelper
 import org.citra.citra_emu.utils.EmulationMenuSettings
+import org.citra.citra_emu.utils.ThemeHelper
 import org.citra.citra_emu.utils.TurboHelper
 
 /**
@@ -1111,6 +1112,9 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) :
          * @return The scaled [Bitmap]
          */
         private fun getBitmap(context: Context, drawableId: Int, scale: Float): Bitmap {
+            ThemeHelper.loadOverlayBitmap(context, drawableId)?.let { customBitmap ->
+                return resizeBitmap(context, customBitmap, scale)
+            }
             try {
                 val bitmap = BitmapFactory.decodeResource(context.resources, drawableId)
                 return resizeBitmap(context, bitmap, scale)

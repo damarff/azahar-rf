@@ -84,6 +84,7 @@ import org.citra.citra_emu.utils.EmulationMenuSettings
 import org.citra.citra_emu.utils.GameHelper
 import org.citra.citra_emu.utils.GameIconUtils
 import org.citra.citra_emu.utils.Log
+import org.citra.citra_emu.utils.ThemeHelper
 import org.citra.citra_emu.utils.TurboHelper
 import org.citra.citra_emu.utils.ViewUtils
 import org.citra.citra_emu.viewmodel.EmulationViewModel
@@ -225,6 +226,7 @@ class EmulationFragment :
         // Show/hide the "Stats" overlay
         updateShowPerformanceOverlay()
         updateShowHitchOverlay()
+        updateThemeBezel()
 
         val position = activeSettings.get(IntSetting.PERFORMANCE_OVERLAY_POSITION)
         updateStatsPosition(position)
@@ -592,7 +594,21 @@ class EmulationFragment :
         perfStatsUpdater = null
         hitchOverlayUpdater?.let { perfStatsUpdateHandler.removeCallbacks(it) }
         hitchOverlayUpdater = null
+        ThemeHelper.clearCache()
         super.onDestroyView()
+    }
+
+    private fun updateThemeBezel() {
+        val isPortrait =
+            resources.configuration.orientation == Configuration.ORIENTATION_PORTRAIT
+        val bezel = ThemeHelper.loadBezelBitmap(requireContext(), isPortrait)
+        if (bezel != null) {
+            binding.themeBezelOverlay.setImageBitmap(bezel)
+            binding.themeBezelOverlay.visibility = View.VISIBLE
+        } else {
+            binding.themeBezelOverlay.setImageDrawable(null)
+            binding.themeBezelOverlay.visibility = View.GONE
+        }
     }
 
     override fun onDetach() {

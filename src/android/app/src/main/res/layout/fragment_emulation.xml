@@ -23,6 +23,19 @@
             android:focusable="false"
             android:focusableInTouchMode="false" />
 
+        <!-- Optional custom bezel/background overlay from user theme folder -->
+        <ImageView
+            android:id="@+id/theme_bezel_overlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"
+            android:clickable="false"
+            android:focusable="false"
+            android:focusableInTouchMode="false"
+            android:importantForAccessibility="no"
+            android:scaleType="fitXY"
+            android:visibility="gone" />
+
         <!-- This is the onscreen input overlay -->
         <org.citra.citra_emu.overlay.InputOverlay
             android:id="@+id/surface_input_overlay"
