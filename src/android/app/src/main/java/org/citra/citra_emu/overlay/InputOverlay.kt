@@ -19,7 +19,6 @@ import android.util.AttributeSet
 import android.util.DisplayMetrics
 import android.view.InputDevice
 import android.view.MotionEvent
-import android.view.SurfaceView
 import android.view.View
 import android.view.View.OnTouchListener
 import androidx.core.content.ContextCompat
@@ -40,13 +39,13 @@ import org.citra.citra_emu.utils.TurboHelper
 
 /**
  * Draws the interactive input overlay on top of the
- * [SurfaceView] that is rendering emulation.
+ * emulation surface.
  *
  * @param context The current [Context].
  * @param attrs   [AttributeSet] for parsing XML attributes.
  */
 class InputOverlay(context: Context?, attrs: AttributeSet?) :
-    SurfaceView(context, attrs),
+    View(context, attrs),
     OnTouchListener {
     private val overlayButtons: MutableSet<InputOverlayDrawableButton> = HashSet()
     private val overlayDpads: MutableSet<InputOverlayDrawableDpad> = HashSet()
