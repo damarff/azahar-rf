@@ -15,7 +15,6 @@ if [[ "$TARGET" == "googleplay" ]]; then
     ./gradlew bundleGooglePlayRelease
 else
     ./gradlew assembleVanillaRelease
-    ./gradlew bundleVanillaRelease
 fi
 
 ccache -s -v
